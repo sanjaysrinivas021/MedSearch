@@ -89,7 +89,7 @@ http://localhost:8080
 
 ---
 
-**How Search Works**
+### How Search Works
 
 1. User enters a medical query.
 2. The system:
@@ -99,7 +99,17 @@ http://localhost:8080
 
 ---
 
-**Future Improvements**
+### Screenshots
+
+**Home Page**
+<img width="1919" height="905" alt="image" src="https://github.com/user-attachments/assets/ba09b5ff-157e-4066-befb-0d3024ea2388" />
+
+**Search Results**
+<img width="1880" height="908" alt="image" src="https://github.com/user-attachments/assets/b60fa675-83e6-4955-bfdf-022be4aef16a" />
+
+---
+
+### Future Improvements
 
 1. Real-time medical API integration
 2. Voice search
@@ -110,7 +120,7 @@ http://localhost:8080
 
 ---
 
-**Author**
+### Author
 Sanjay S
 Electronics and Communication Engineer
 GitHub: https://github.com/sanjaysrinivas021
