@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MedSearch</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+
+<style>
+body{
+ font-family:Arial;
+ text-align:center;
+ margin:0;
+ background:linear-gradient(to bottom,#f8f9fa,#e9f2ff);
+}
+
+/* Logo */
+.logo{
+ font-size:48px;
+ color:#1a73e8;
+ margin-top:8%;
+}
+
+/* Search box */
+.search-box{
+ margin-top:20px;
+ position:relative;
+}
+
+/* Search input */
+input{
+ width:500px;
+ padding:12px;
+ font-size:18px;
+ border-radius:25px;
+ border:1px solid #ccc;
+ outline:none;
+}
+
+/* Search button */
+button{
+ padding:12px 25px;
+ margin-left:10px;
+ border:none;
+ background:#1a73e8;
+ color:white;
+ border-radius:25px;
+ font-size:16px;
+ cursor:pointer;
+}
+
+button:hover{
+ background:#1669c1;
+}
+
+/* Suggestion dropdown */
+#suggestions{
+ list-style:none;
+ padding:0;
+ margin:5px auto;
+ width:500px;
+ background:white;
+ border:1px solid #ddd;
+ border-top:none;
+ border-radius:0 0 20px 20px;
+ position:absolute;
+ left:50%;
+ transform:translateX(-50%);
+ text-align:left;
+ box-shadow:0 4px 12px rgba(0,0,0,0.1);
+ z-index:1000;
+}
+
+#suggestions li{
+ padding:10px 15px;
+ cursor:pointer;
+ font-size:16px;
+}
+
+#suggestions li:hover{
+ background:#f1f3f4;
+}
+
+/* Trending section */
+.trending{
+ margin-top:40px;
+}
+
+.trending-title{
+ font-size:18px;
+ margin-bottom:10px;
+ color:#444;
+}
+
+.tags span{
+ display:inline-block;
+ background:#e8f0fe;
+ padding:8px 15px;
+ margin:5px;
+ border-radius:20px;
+ cursor:pointer;
+ transition:0.2s;
+}
+
+.tags span:hover{
+ background:#d2e3fc;
+}
+
+/* Quick Access */
+.quick-access{
+ margin-top:40px;
+ text-align:center;
+}
+
+.quick-access h3{
+ margin-bottom:20px;
+ color:#333;
+}
+
+.category-grid{
+ display:flex;
+ justify-content:center;
+ gap:30px;
+ flex-wrap:wrap;
+}
+
+.category{
+ background:white;
+ padding:20px;
+ border-radius:15px;
+ width:140px;
+ box-shadow:0 4px 12px rgba(0,0,0,0.1);
+ cursor:pointer;
+ transition:0.2s;
+}
+
+.category span{
+ font-size:32px;
+ display:block;
+ margin-bottom:10px;
+}
+
+.category p{
+ margin:0;
+ font-size:15px;
+}
+
+.category:hover{
+ transform:translateY(-5px);
+ box-shadow:0 6px 18px rgba(0,0,0,0.15);
+}
+
+/* Health tip */
+.tip-card{
+ width:60%;
+ margin:35px auto;
+ background:white;
+ padding:18px;
+ border-radius:15px;
+ box-shadow:0 4px 12px rgba(0,0,0,0.1);
+ font-size:18px;
+}
+</style>
+</head>
+
+<body>
+<div class="logo">MedSearch</div>
+
+<div class="search-box">
+    <form action="/search" autocomplete="off">
+        <input id="searchInput" name="query" placeholder="Search medical topics...">
+        <button type="submit">Search</button>
+    </form>
+
+    <ul id="suggestions"></ul>
+</div>
+
+<!-- Trending -->
+<div class="trending">
+    <div class="trending-title"><b>Trending searches</b></div>
+    <div class="tags">
+        <span onclick="setQuery('heart attack')">heart attack</span>
+        <span onclick="setQuery('diabetes')">diabetes</span>
+        <span onclick="setQuery('asthma')">asthma</span>
+        <span onclick="setQuery('covid symptoms')">covid symptoms</span>
+    </div>
+</div>
+
+<!-- Quick Access -->
+<div class="quick-access">
+  <h3>Quick access</h3>
+  <div class="category-grid">
+    <div class="category" onclick="searchCategory('symptoms')">
+      <span>🩺</span>
+      <p>Symptoms Checker</p>
+    </div>
+
+    <div class="category" onclick="searchCategory('first aid')">
+      <span>⛑️</span>
+      <p>First Aid</p>
+    </div>
+
+    <div class="category" onclick="searchCategory('medicines')">
+      <span>💊</span>
+      <p>Medicines</p>
+    </div>
+
+    <div class="category" onclick="searchCategory('nutrition')">
+      <span>🥗</span>
+      <p>Diet & Nutrition</p>
+    </div>
+
+    <div class="category" onclick="searchCategory('mental health')">
+      <span>🧠</span>
+      <p>Mental Health</p>
+    </div>
+
+    <div class="category" onclick="searchCategory('women health')">
+      <span>👩‍⚕️</span>
+      <p>Women’s Health</p>
+    </div>
+  </div>
+</div>
+
+<!-- Daily tip -->
+<div class="tip-card">
+    💡 <b>Daily Health Tip:</b><br>
+    Walking 30 minutes a day can reduce heart disease risk by up to 35%.
+</div>
+
+<script>
+const input = document.getElementById("searchInput");
+const suggestions = document.getElementById("suggestions");
+
+function setQuery(text){
+    input.value = text;
+}
+
+function searchCategory(term){
+    window.location.href = "/search?query=" + term;
+}
+
+function loadSuggestions(query="") {
+    fetch("/suggest?q=" + query)
+        .then(res => res.json())
+        .then(data => {
+            suggestions.innerHTML = "";
+
+            data.forEach(item => {
+                const li = document.createElement("li");
+                li.textContent = item;
+
+                li.onclick = () => {
+                    input.value = item;
+                    suggestions.innerHTML = "";
+                };
+
+                suggestions.appendChild(li);
+            });
+        });
+}
+
+// Show history when clicking input
+input.addEventListener("focus", function() {
+    loadSuggestions("");
+});
+
+// Filter when typing
+input.addEventListener("input", function() {
+    loadSuggestions(input.value);
+});
+
+// Hide suggestions when clicking outside
+document.addEventListener("click", function(e) {
+    if (!input.contains(e.target)) {
+        suggestions.innerHTML = "";
+    }
+});
+</script>
+
+</body>
+</html>

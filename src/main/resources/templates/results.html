@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title th:text="${query} + ' - MedSearch'">MedSearch</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+
+<style>
+body{font-family:Arial;margin:40px;background:#f8f9fa}
+a{font-size:20px;color:#1a0dab;text-decoration:none}
+.result{margin-bottom:25px;padding:15px;background:white;border-radius:10px;box-shadow:0 2px 5px rgba(0,0,0,0.1)}
+.snip{color:#4d5156}
+.topbar{margin-bottom:20px}
+input{width:400px;padding:10px;border-radius:20px;border:1px solid #ccc}
+button{padding:10px 20px;border:none;background:#1a73e8;color:white;border-radius:20px}
+</style>
+</head>
+<body>
+<div class="topbar">
+<form action="/search">
+<input name="query" th:value="${query}">
+<button>Search</button>
+</form>
+</div>
+
+<div th:each="r : ${results}" class="result" style="margin-bottom:20px; display:flex; gap:12px; align-items:flex-start;">
+
+    <!-- Favicon -->
+    <img th:src="'https://www.google.com/s2/favicons?domain=' + ${#strings.substringAfter(r.url,'//')}"
+         style="width:20px;height:20px;margin-top:4px;">
+
+    <!-- Result text -->
+    <div>
+        <a th:href="${r.url}" th:text="${r.title}" target="_blank"
+           style="font-size:18px;color:#1a0dab;text-decoration:none;"></a>
+
+        <p th:text="${r.description}"
+           style="color:#4d5156;margin:5px 0 0;"></p>
+    </div>
+
+</div>
+
+</body>
+</html>
